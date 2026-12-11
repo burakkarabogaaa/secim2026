@@ -1,0 +1,401 @@
+
+<div class="se-wrap">
+  <header id="baslik" class="hd"><div>
+    <span class="hd-eyebrow"><i></i>6 Aralık 2026 · Milletvekilliği ve yerel seçimler</span>
+    <h1 class="se-title">Seçim Sonuçları Analiz Paneli</h1>
+    <p class="se-lead"><span data-draw="tk-alan" data-source="alan" data-field="alan" data-row="0">—</span> genelinde katılım <b data-draw="tk-katilim" data-source="alan" data-field="katilim" data-row="0">—</b>; milletvekilliğinde ilk sırada <b data-draw="tk-parti" data-source="mv_parti_alan" data-field="parti" data-row="0">—</b> (<b data-draw="tk-oran" data-source="mv_parti_alan" data-field="oran" data-row="0">—</b>).</p>
+  </div>
+  <div class="hd-r"><span class="hd-by">Hazırlayan: Burak Karaboğa</span><button type="button" class="hd-btn" data-rapor-ac>Rapor oluştur</button></div>
+  </header>
+
+  <div class="se-search" id="arama">
+    <label class="se-sl">Ara<input type="search" class="se-input" data-se-ara placeholder="Aday, mahalle/köy, belediye, ilçe ya da sandık numarası ara — alanlar seçime eklenir" aria-label="Aday, mahalle, belediye, ilçe ya da sandık ara" autocomplete="off"></label>
+    <ul class="se-results" data-draw="ara" data-source="arama_dizin" aria-label="Arama sonuçları"></ul>
+  </div>
+
+  <div class="se-card sel" id="secim">
+    <div class="sel-head"><h2>Seçili alanlar</h2></div>
+    <div data-draw="secim"></div>
+  </div>
+
+  <div class="se-kpis" id="ozet">
+    <div class="se-card se-kpi"><div class="se-kl">Sandık</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="sandik" data-row="0">—</div></div>
+    <div class="se-card se-kpi"><div class="se-kl">Mahalle / köy</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="mahalle" data-row="0">—</div></div>
+    <div class="se-card se-kpi"><div class="se-kl">Kayıtlı seçmen</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="kayitli" data-row="0">—</div></div>
+    <div class="se-card se-kpi"><div class="se-kl">Oy kullanan (MV)</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="oy_kullanan" data-row="0">—</div></div>
+    <div class="se-card se-kpi"><div class="se-kl">Katılım</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="katilim" data-row="0">—</div></div>
+    <div class="se-card se-kpi"><div class="se-kl">Geçersiz pusula (MV)</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="gecersiz_oran" data-row="0">—</div></div>
+  </div>
+
+  <nav class="se-tabs" role="tablist" aria-label="Seçim türü">
+    <button type="button" class="se-tab" role="tab" data-tab="ozet" aria-selected="true">Özet</button>
+    <button type="button" class="se-tab" role="tab" data-tab="kiyas" aria-selected="false">Alan kıyası</button>
+    <button type="button" class="se-tab" role="tab" data-tab="akiyas" aria-selected="false">Aday kıyaslama <span class="cnt" data-ak-count hidden></span></button>
+    <button type="button" class="se-tab" role="tab" data-tab="k22" aria-selected="false">2022 ile kıyas</button>
+    <button type="button" class="se-tab" role="tab" data-tab="mv" aria-selected="false">Milletvekilliği</button>
+    <button type="button" class="se-tab" role="tab" data-tab="bb" aria-selected="false">Belediye başkanlığı</button>
+    <button type="button" class="se-tab" role="tab" data-tab="bmu" aria-selected="false">Belediye meclisi</button>
+    <button type="button" class="se-tab" role="tab" data-tab="muhtar" aria-selected="false">Muhtarlık</button>
+    <button type="button" class="se-tab" role="tab" data-tab="ih" aria-selected="false">İhtiyar heyeti</button>
+    <button type="button" class="se-tab" role="tab" data-tab="hedef" aria-selected="false">Hedef mahalleler</button>
+    <button type="button" class="se-tab" role="tab" data-tab="karne" aria-selected="false">Aday karnesi</button>
+    <button type="button" class="se-tab" role="tab" data-tab="rapor" aria-selected="false">Alan raporu</button>
+    <button type="button" class="se-tab" role="tab" data-tab="notlar" aria-selected="false">Notlar</button>
+  </nav>
+
+  <section class="se-sec" id="ozet">
+    <div class="oz-hero se-card">
+      <div><h2>Öne çıkanlar</h2><p class="se-note">Seçili alan için veriden hesaplanmıştır; yorum ya da tahmin içermez. Alan seçimini değiştirdikçe güncellenir.</p></div>
+      <button type="button" class="se-btn" data-rapor-ac>Bu alan için rapor oluştur</button>
+    </div>
+    <div class="oz-grid" data-draw="ozet-bulgu"></div>
+    <div class="se-grid2">
+      <div class="se-card"><h2>Milletvekilliği</h2><p class="se-note">Partilerin oy oranı. Üzerine gelince mühürlü pusula sayısı görünür.</p><div class="se-chart" data-draw="mv-bar" data-source="mv_parti_alan">—</div></div>
+      <div class="se-card"><h2>Belediye meclisi</h2><p class="se-note">Partilerin meclis oy oranı.</p><div class="se-chart" data-draw="bmu-bar" data-source="bmu_parti_alan">—</div></div>
+    </div>
+    <div class="se-card"><h2>Belediye başkanları</h2><p class="se-note">Seçili alandaki belediyelerin sonucu; en çekişmeli yarış en üstte.</p>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Belediye</th><th>Kazanan</th><th>Parti</th><th class="se-num">Oy</th><th class="se-num">Oran</th><th>İkinci</th><th class="se-num">Fark (puan)</th><th class="se-num">Katılım</th></tr></thead><tbody data-draw="bb-bel"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="se-sec" id="kiyas" hidden>
+    <div class="se-card" id="kiyas-tablo">
+      <div data-draw="kiyas-view"></div>
+    </div>
+  </section>
+
+  <section class="se-sec" id="akiyas" hidden>
+    <div class="se-card" id="ak-ekle">
+      <h2>Aday kıyaslama</h2>
+      <p class="se-note">Farklı seçimlerden en fazla 8 aday ekleyip yan yana karşılaştırın. Adayları buradan, üstteki aramadaki “+ Kıyasla” düğmesinden, alan kıyası tablolarındaki + işaretinden ya da aday karnesinden ekleyebilirsiniz.</p>
+      <div class="ak-tools">
+        <div class="se-search"><input type="search" class="se-input" data-ak-ara placeholder="Aday adı yazın…" aria-label="Kıyaslamaya aday ekle" autocomplete="off"><ul class="se-results" data-draw="ak-ara" aria-label="Aday sonuçları"></ul></div>
+        <button type="button" class="se-btn" data-ak-clear hidden>Tümünü çıkar</button>
+      </div>
+    </div>
+    <div data-draw="ak-view" class="ak-wrap"></div>
+    <div class="ak-cta"><button type="button" class="se-btn" data-aday-rapor>Bu adaylar için rapor oluştur</button></div>
+  </section>
+
+  <section class="se-sec" id="k22" hidden>
+    <div class="se-card" id="k22-ust">
+      <h2>2022 milletvekilliği seçimiyle karşılaştırma</h2>
+      <p class="se-note" data-draw="k22-kapsam">—</p>
+      <div class="k22-kpis" data-draw="k22-kpi"></div>
+    </div>
+    <div class="se-card" id="k22-partiler">
+      <h2>Parti oylarındaki değişim</h2>
+      <p class="se-note">2022: eşdeğer mühür yöntemi (mühür + karma ÷ 50), Yüksek Seçim Kurulu’nun açıkladığı oranlarla birebir aynıdır. 2026: Yüksek Mahkeme hesabı. Değişim puan olarak verilmiştir.</p>
+      <div data-draw="k22-parti"></div>
+    </div>
+    <div class="se-card" id="k22-mahalleler">
+      <h2>Mahalle / köy bazında değişim</h2>
+      <p class="se-note">Birinci partinin değiştiği yerler vurgulu. Parti sütunları 2022’ye göre puan değişimidir.</p>
+      <div class="se-inl"><label>Sırala<select class="dash-select" data-k22-sira aria-label="Sıralama"><option value="secmen26">Kayıtlı seçmen 2026 (çok olan önce)</option><option value="secmen_oran">Seçmen artışı (en çok artan önce)</option><option value="kat_fark">Katılım değişimi (en çok artan önce)</option><option value="d_CTP">CTP değişimi (en çok artan önce)</option><option value="d_UBP">UBP değişimi (en çok artan önce)</option><option value="d_TDP">TDP değişimi (en çok artan önce)</option><option value="d_YDP">YDP değişimi (en çok artan önce)</option><option value="d_DP">DP değişimi (en çok artan önce)</option><option value="d_HP">HP değişimi (en çok artan önce)</option><option value="k">Ada göre</option></select></label></div>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Mahalle / köy</th><th class="se-num">Seçmen 2022</th><th class="se-num">Seçmen 2026</th><th class="se-num">Seçmen değişimi</th><th class="se-num">Katılım 2022</th><th class="se-num">Katılım 2026</th><th>Birinci 2022</th><th>Birinci 2026</th><th class="se-num">CTP</th><th class="se-num">UBP</th><th class="se-num">TDP</th><th class="se-num">YDP</th><th class="se-num">DP</th><th class="se-num">HP</th></tr></thead><tbody data-draw="k22-mah"></tbody></table></div>
+    </div>
+    <div class="se-card" id="k22-adaylar">
+      <h2>İki seçimde de aday olanlar</h2>
+      <p class="se-note">Seçili alandaki tercih oyu ve tercih oranı (tercih ÷ partisinin mühürlü pusulası). Adaylar ada göre eşleştirilmiştir. Satıra tıklayınca mahalle bazında karşılaştırma açılır.</p>
+      <div class="se-inl"><label>Parti<select class="dash-select" data-k22-parti aria-label="Parti"><option value="">Tüm partiler</option><option value="CTP">CTP</option><option value="UBP">UBP</option><option value="TDP">TDP</option><option value="YDP">YDP</option><option value="DP">DP</option><option value="HP">HP</option><option value="TAM PARTİ">TAM PARTİ</option><option value="BY">BY</option><option value="TKP">TKP</option></select></label></div>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Aday</th><th>Parti</th><th>Liste</th><th class="se-num">Tercih 2022</th><th class="se-num">Oran 2022</th><th class="se-num">Tercih 2026</th><th class="se-num">Oran 2026</th><th class="se-num">Değişim (puan)</th><th>2026</th></tr></thead><tbody data-draw="k22-aday"></tbody></table></div>
+      <h3 class="se-sub">Mahalle bazında: <span data-draw="k22-detay-ad">—</span></h3>
+      <p class="se-hint" data-hint="k22-sec">Yukarıdaki listeden bir aday seçin.</p>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Mahalle / köy</th><th class="se-num">Tercih 2022</th><th class="se-num">Oran 2022</th><th class="se-num">Tercih 2026</th><th class="se-num">Oran 2026</th><th class="se-num">Değişim (puan)</th></tr></thead><tbody data-draw="k22-detay"></tbody></table></div>
+    </div>
+    <div class="se-card" id="y22-ust">
+      <h2>2022 yerel seçimiyle karşılaştırma (25 Aralık 2022)</h2>
+      <p class="se-note" data-draw="y22-kapsam">—</p>
+    </div>
+    <div class="se-card" id="y22-belediyeler">
+      <h2>Belediye başkanlığı: belediye bazında</h2>
+      <p class="se-note">Kazananın partisi değişen belediyeler vurgulu. Katılım = yerel seçimde oy kullanan ÷ kayıtlı seçmen.</p>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Belediye</th><th>Kazanan 2022</th><th class="se-num">Oran 2022</th><th>Kazanan 2026</th><th class="se-num">Oran 2026</th><th class="se-num">Katılım 2022</th><th class="se-num">Katılım 2026</th><th class="se-num">Katılım değişimi</th></tr></thead><tbody data-draw="y22-bel"></tbody></table></div>
+    </div>
+    <div class="se-card" id="y22-mahalleler">
+      <h2>Belediye başkanlığı: mahalle / köy bazında</h2>
+      <p class="se-note">Parti sütunları, başkanlık oylarında partilerin oranının 2022’ye göre puan değişimidir (bağımsız adaylar tek grupta). Birinci adayın partisi değişen yerler vurgulu.</p>
+      <div class="se-inl"><label>Sırala<select class="dash-select" data-y22-sira aria-label="Sıralama"><option value="secmen26">Kayıtlı seçmen 2026 (çok olan önce)</option><option value="kat_fark">Katılım değişimi (en çok artan önce)</option><option value="d_CTP">CTP değişimi (en çok artan önce)</option><option value="d_UBP">UBP değişimi (en çok artan önce)</option><option value="d_TDP">TDP değişimi (en çok artan önce)</option><option value="d_DP">DP değişimi (en çok artan önce)</option><option value="d_BAĞIMSIZ">Bağımsızlar (en çok artan önce)</option><option value="k">Ada göre</option></select></label></div>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Mahalle / köy</th><th class="se-num">Seçmen 2022</th><th class="se-num">Seçmen 2026</th><th class="se-num">Katılım 2022</th><th class="se-num">Katılım 2026</th><th>Birinci 2022</th><th>Birinci 2026</th><th class="se-num">CTP</th><th class="se-num">UBP</th><th class="se-num">TDP</th><th class="se-num">DP</th><th class="se-num">Bağımsız</th></tr></thead><tbody data-draw="y22-mah"></tbody></table></div>
+    </div>
+    <div class="se-card" id="y22-bbadaylar">
+      <h2>İki seçimde de başkan adayı olanlar</h2>
+      <p class="se-note">Aynı belediyede 2022 ve 2026’da başkan adayı olanlar; adaylar ada göre eşleştirilmiştir. Oran = adayın oyu ÷ başkanlıkta geçerli oy. Satıra tıklayınca mahalle bazında karşılaştırma açılır.</p>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Aday</th><th>Belediye</th><th>Parti</th><th class="se-num">Oy 2022</th><th class="se-num">Oran 2022</th><th>Sonuç 2022</th><th class="se-num">Oy 2026</th><th class="se-num">Oran 2026</th><th>Sonuç 2026</th><th class="se-num">Değişim (puan)</th></tr></thead><tbody data-draw="y22-bbaday"></tbody></table></div>
+      <h3 class="se-sub">Mahalle bazında: <span data-draw="y22-bbdetay-ad">—</span></h3>
+      <p class="se-hint" data-hint="y22bb-sec">Yukarıdaki listeden bir aday seçin.</p>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Mahalle / köy</th><th class="se-num">Oy 2022</th><th class="se-num">Oran 2022</th><th class="se-num">Oy 2026</th><th class="se-num">Oran 2026</th><th class="se-num">Değişim (puan)</th></tr></thead><tbody data-draw="y22-bbdetay"></tbody></table></div>
+    </div>
+    <div class="se-card" id="y22-meclis">
+      <h2>Belediye meclisi: parti oylarındaki değişim</h2>
+      <p class="se-note">Yüksek Mahkeme hesabı. 2022’de parti oyu = adayların mühür ve karma oyları toplamı; 2026’da mühür × aday sayısı (2026 belgelerinde karma oy yok). Değişim puan olarak verilmiştir.</p>
+      <div data-draw="y22-bmuparti"></div>
+      <h3 class="se-sub">Mahalle / köy bazında</h3>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Mahalle / köy</th><th>Birinci 2022</th><th>Birinci 2026</th><th class="se-num">CTP</th><th class="se-num">UBP</th><th class="se-num">TDP</th><th class="se-num">YDP</th><th class="se-num">DP</th><th class="se-num">HP</th></tr></thead><tbody data-draw="y22-bmumah"></tbody></table></div>
+    </div>
+    <div class="se-card" id="y22-bmuadaylar">
+      <h2>İki seçimde de meclis adayı olanlar</h2>
+      <p class="se-note">Aynı belediyede 2022 ve 2026’da meclis adayı olanların tercihi ve tercih oranı (tercih ÷ partisinin mühürlü pusulası). Adaylar ada göre eşleştirilmiştir. Satıra tıklayınca mahalle bazında karşılaştırma açılır.</p>
+      <div class="se-inl"><label>Parti<select class="dash-select" data-y22-parti aria-label="Parti"><option value="">Tüm partiler</option><option value="CTP">CTP</option><option value="UBP">UBP</option><option value="TDP">TDP</option><option value="YDP">YDP</option><option value="DP">DP</option><option value="HP">HP</option><option value="BAĞIMSIZ">Bağımsız</option></select></label></div>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Aday</th><th>Belediye</th><th>Parti</th><th class="se-num">Tercih 2022</th><th class="se-num">Oran 2022</th><th class="se-num">Tercih 2026</th><th class="se-num">Oran 2026</th><th class="se-num">Değişim (puan)</th><th>2026</th></tr></thead><tbody data-draw="y22-bmuaday"></tbody></table></div>
+      <h3 class="se-sub">Mahalle bazında: <span data-draw="y22-bmudetay-ad">—</span></h3>
+      <p class="se-hint" data-hint="y22bmu-sec">Yukarıdaki listeden bir aday seçin.</p>
+      <div class="se-tw"><table class="se-t"><thead><tr><th>Mahalle / köy</th><th class="se-num">Tercih 2022</th><th class="se-num">Oran 2022</th><th class="se-num">Tercih 2026</th><th class="se-num">Oran 2026</th><th class="se-num">Değişim (puan)</th></tr></thead><tbody data-draw="y22-bmudetay"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="se-sec" id="mv" hidden>
+    <div class="se-grid2">
+      <div class="se-card" id="mv-partiler">
+        <h2>Partilerin oy oranı</h2>
+        <p class="se-note">Seçili alandaki sandıklarda. Üzerine gelince mühürlü pusula sayısı görünür.</p>
+        <div class="se-chart" data-draw="mv-bar" data-source="mv_parti_alan">—</div>
+      </div>
+      <div class="se-card" id="mv-parti-tablo">
+        <h2>Parti sayıları</h2>
+        <p class="se-note">Pusula: partiye mühür basılan geçerli pusula. Oy: Yüksek Mahkeme hesabı (mühür × aday sayısı).</p>
+        <div class="se-tw"><table class="se-t" data-source="mv_parti_alan" data-row-key="parti"><thead><tr><th data-field="parti">Parti</th><th class="se-num" data-field="pusula">Pusula</th><th class="se-num" data-field="oy">Oy</th><th class="se-num" data-field="oran">Oran</th></tr></thead><tbody data-draw="mv-ptbl"></tbody></table></div>
+      </div>
+    </div>
+    <div class="se-card" id="mv-mahalleler">
+      <h2>Mahalle / köy bazında parti oranları</h2>
+      <p class="se-note">Satıra tıklayınca o mahalleye odaklanırsınız. Her satırda birinci partinin oranı vurgulu.</p>
+      <div class="se-inl"><label>Sırala<select class="dash-select" data-se-mvsira aria-label="Sıralama">
+        <option value="kayitli">Kayıtlı seçmen</option><option value="katilim">Katılım</option><option value="CTP">CTP oranı</option><option value="UBP">UBP oranı</option><option value="TDP">TDP oranı</option><option value="YDP">YDP oranı</option><option value="DP">DP oranı</option><option value="HP">HP oranı</option><option value="TAM">TAM PARTİ oranı</option><option value="BY">BY oranı</option>
+      </select></label></div>
+      <div class="se-tw"><table class="se-t" data-source="mv_mahalle" data-row-key="bolge"><thead><tr>
+        <th data-field="bolge">Belediye / mahalle-köy</th><th class="se-num" data-field="sandik">Sandık</th><th class="se-num" data-field="kayitli">Kayıtlı</th><th class="se-num" data-field="katilim">Katılım</th>
+        <th class="se-num" data-field="CTP">CTP</th><th class="se-num" data-field="UBP">UBP</th><th class="se-num" data-field="TDP">TDP</th><th class="se-num" data-field="YDP">YDP</th><th class="se-num" data-field="DP">DP</th><th class="se-num" data-field="HP">HP</th><th class="se-num" data-field="TAM">TAM</th><th class="se-num" data-field="BY">BY</th><th data-field="birinci">Birinci</th>
+      </tr></thead><tbody data-draw="mv-mah"></tbody></table></div>
+    </div>
+    <div class="se-card" id="mv-adaylar">
+      <h2>Adayların seçili alandaki tercih oyu</h2>
+      <p class="se-note">Tercih oranı: o partiye mühür basan seçmenlerin yüzde kaçının bu adayı işaretlediği. Satıra tıklayınca adayın karnesi açılır.</p>
+      <div class="se-inl"><label>Parti<select class="dash-select" data-se-mvparti aria-label="Parti">
+        <option value="">Tüm partiler</option><option value="CTP">CTP</option><option value="UBP">UBP</option><option value="TDP">TDP</option><option value="YDP">YDP</option><option value="DP">DP</option><option value="HP">HP</option><option value="TAM PARTİ">TAM PARTİ</option><option value="BY">BY</option><option value="BAĞIMSIZ">Bağımsız</option>
+      </select></label></div>
+      <div class="se-tw"><table class="se-t" data-source="mv_aday_alan" data-row-key="kod"><thead><tr>
+        <th data-field="aday">Aday</th><th data-field="parti">Parti</th><th data-field="liste">Liste</th><th class="se-num" data-field="tercih">Tercih</th><th class="se-num" data-field="tercih_orani">Tercih oranı</th><th class="se-num" data-field="toplam">Toplam</th><th data-field="secildi">Durum</th>
+      </tr></thead><tbody data-draw="mv-aday"></tbody></table></div>
+    </div>
+    <div class="se-card" id="mv-secilenler">
+      <h2>Seçilen milletvekilleri</h2>
+      <p class="se-note">Seçili alanın bulunduğu ilçe listesinden seçilenler (resmi liste).</p>
+      <div class="se-tw"><table class="se-t" data-source="secilen_alan" data-row-key="kod"><thead><tr><th data-field="birim">Liste</th><th data-field="parti">Parti</th><th data-field="aday">Milletvekili</th><th class="se-num" data-field="oy">Toplam oy</th></tr></thead><tbody data-draw="mv-sec"></tbody></table></div>
+    </div>
+    <div class="se-card" id="mv-yakin">
+      <h2>Seçilmeye en yakın milletvekili adayları</h2>
+      <p class="se-note">Sandalye kazanan partilerde seçilemeyen adaylar. Fark: aynı partiden son seçilen adayın toplam oyuna ulaşmak için gereken oy. Seçili alanın ilçe listeleri gösterilir.</p>
+      <div class="se-tw"><table class="se-t" data-source="yakin" data-row-key="kod"><thead><tr><th data-field="birim">Liste</th><th data-field="parti">Parti</th><th data-field="aday">Aday</th><th class="se-num" data-field="parti_sira">Parti içi sıra</th><th class="se-num" data-field="toplam">Toplam oy</th><th class="se-num" data-field="son_secilen">Son seçilenin oyu</th><th class="se-num" data-field="fark">Fark (oy)</th></tr></thead><tbody data-draw="y-mv"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="se-sec" id="bb" hidden>
+    <div class="se-card" id="bb-belediyeler">
+      <h2>Belediyelere göre kazananlar</h2>
+      <p class="se-note">En çekişmeli yarış en üstte. Fark: birinci ile ikinci arasındaki puan farkı. Satıra tıklayınca o belediyeye odaklanırsınız.</p>
+      <div class="se-tw"><table class="se-t" data-source="bb_belediye" data-row-key="belediye"><thead><tr>
+        <th data-field="belediye">Belediye</th><th data-field="kazanan">Kazanan</th><th data-field="parti">Parti</th><th class="se-num" data-field="oy">Oy</th><th class="se-num" data-field="oran">Oran</th><th data-field="ikinci">İkinci</th><th class="se-num" data-field="fark">Fark (puan)</th><th class="se-num" data-field="katilim">Katılım</th>
+      </tr></thead><tbody data-draw="bb-bel"></tbody></table></div>
+    </div>
+    <div class="se-card" id="bb-adaylar">
+      <h2>Adayların seçili alandaki oy oranı</h2>
+      <p class="se-hint" data-hint="bb-bel">Adayları görmek için yukarıdan bir belediye seçin ya da tablodaki bir belediyeye tıklayın.</p>
+      <div class="se-chart" data-draw="bb-bar" data-source="bb_alan"></div>
+    </div>
+    <div class="se-card" id="bb-mahalleler">
+      <h2>Mahalle / köy bazında önde olan aday</h2>
+      <div class="se-tw"><table class="se-t" data-source="bb_mahalle" data-row-key="bolge"><thead><tr>
+        <th data-field="bolge">Belediye / mahalle-köy</th><th data-field="onde">Önde olan</th><th class="se-num" data-field="oy">Oy</th><th class="se-num" data-field="oran">Oran</th><th data-field="ikinci">İkinci</th><th class="se-num" data-field="fark">Fark (puan)</th>
+      </tr></thead><tbody data-draw="bb-mah"></tbody></table></div>
+    </div>
+    <div class="se-card" id="bb-parti">
+      <h2>Başkan adayı partisinin önünde mi?</h2>
+      <p class="se-note">Adayın başkanlıktaki oy oranı, partisinin aynı sandıklardaki milletvekilliği oy oranıyla karşılaştırılır. Fark artıysa aday partisinden fazla oy almıştır. Bağımsız adaylar karşılaştırmaya girmez. Satıra tıklayınca o belediyeye ya da mahalleye odaklanırsınız.</p>
+      <h3>Belediye bazında</h3>
+      <div class="se-tw"><table class="se-t" data-source="bb_parti_ozet" data-row-key="kod"><thead><tr><th data-field="grup">Belediye</th><th data-field="aday">Aday</th><th data-field="parti">Parti</th><th class="se-num" data-field="aday_orani">Aday oranı</th><th class="se-num" data-field="parti_orani">Parti (MV) oranı</th><th class="se-num" data-field="fark">Fark (puan)</th></tr></thead><tbody data-draw="bbp-ozet"></tbody></table></div>
+      <h3 class="se-sub">Mahalle / köy bazında</h3>
+      <div class="se-tw"><table class="se-t" data-source="bb_parti_mah" data-row-key="kod"><thead><tr><th data-field="grup">Belediye / mahalle-köy</th><th data-field="aday">Aday</th><th data-field="parti">Parti</th><th class="se-num" data-field="aday_orani">Aday oranı</th><th class="se-num" data-field="parti_orani">Parti (MV) oranı</th><th class="se-num" data-field="fark">Fark (puan)</th></tr></thead><tbody data-draw="bbp-mah"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="se-sec" id="bmu" hidden>
+    <div class="se-card" id="bmu-partiler">
+      <h2>Partilerin meclis oyu</h2>
+      <p class="se-note">Birden fazla belediye seçiliyken oranlar meclis büyüklüğüne göre ağırlıklıdır; en doğru okuma için bir belediye seçin.</p>
+      <div class="se-chart" data-draw="bmu-bar" data-source="bmu_parti_alan">—</div>
+    </div>
+    <div class="se-card" id="bmu-adaylar">
+      <h2>Meclis üyesi adaylarının seçili alandaki tercih oyu</h2>
+      <p class="se-note">Tercih oranı: partiye mühür basan seçmenlerin yüzde kaçının bu adayı işaretlediği. Satıra tıklayınca adayın karnesi açılır.</p>
+      <div class="se-tw"><table class="se-t" data-source="bmu_aday_alan" data-row-key="kod"><thead><tr>
+        <th data-field="belediye">Belediye</th><th data-field="aday">Aday</th><th data-field="parti">Parti</th><th class="se-num" data-field="tercih">Tercih</th><th class="se-num" data-field="tercih_orani">Tercih oranı</th><th class="se-num" data-field="toplam">Toplam</th><th data-field="secildi">Durum</th>
+      </tr></thead><tbody data-draw="bmu-aday"></tbody></table></div>
+    </div>
+    <div class="se-card" id="bmu-secilenler">
+      <h2>Seçilen meclis üyeleri</h2>
+      <div class="se-tw"><table class="se-t" data-source="secilen_alan" data-row-key="kod"><thead><tr><th data-field="birim">Belediye</th><th data-field="parti">Parti</th><th data-field="aday">Meclis üyesi</th><th class="se-num" data-field="oy">Toplam oy</th></tr></thead><tbody data-draw="bmu-sec"></tbody></table></div>
+    </div>
+    <div class="se-card" id="bmu-yakin">
+      <h2>Seçilmeye en yakın meclis üyesi adayları</h2>
+      <p class="se-note">Sandalye kazanan partilerde seçilemeyen adaylar. Fark: aynı partiden son seçilen adayın toplam oyuna ulaşmak için gereken oy.</p>
+      <div class="se-tw"><table class="se-t" data-source="yakin" data-row-key="kod"><thead><tr><th data-field="birim">Belediye</th><th data-field="parti">Parti</th><th data-field="aday">Aday</th><th class="se-num" data-field="parti_sira">Parti içi sıra</th><th class="se-num" data-field="toplam">Toplam oy</th><th class="se-num" data-field="son_secilen">Son seçilenin oyu</th><th class="se-num" data-field="fark">Fark (oy)</th></tr></thead><tbody data-draw="y-bmu"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="se-sec" id="muhtar" hidden>
+    <div class="se-card" id="mu-sonuclar">
+      <h2>Muhtarlık sonuçları</h2>
+      <p class="se-note">En çekişmeli yarış en üstte. Seçili alan bir muhtarlığın yalnızca bir kısmını kapsıyorsa “önde olan” o sandıklardaki durumu gösterir. Satıra tıklayınca o mahalleye odaklanırsınız.</p>
+      <div class="se-tw"><table class="se-t" data-source="muhtar_alan" data-row-key="muhtarlik"><thead><tr>
+        <th data-field="muhtarlik">Muhtarlık</th><th data-field="onde">Önde olan</th><th class="se-num" data-field="oy">Oy</th><th class="se-num" data-field="oran">Oran</th><th data-field="ikinci">İkinci</th><th class="se-num" data-field="fark">Fark (puan)</th><th class="se-num" data-field="aday_sayisi">Aday</th>
+      </tr></thead><tbody data-draw="mu-tbl"></tbody></table></div>
+    </div>
+    <div class="se-card" id="mu-adaylar">
+      <h2>Muhtar adaylarının oyu</h2>
+      <p class="se-hint" data-hint="mu-mah">Tüm ülke seçiliyken liste uzundur; bir belediye ya da mahalle seçerek daraltabilirsiniz.</p>
+      <div class="se-tw"><table class="se-t" data-source="muhtar_aday" data-row-key="kod"><thead><tr><th data-field="muhtarlik">Muhtarlık</th><th class="se-num" data-field="sira">Sıra</th><th data-field="aday">Aday</th><th class="se-num" data-field="oy">Oy</th><th class="se-num" data-field="oran">Oran</th></tr></thead><tbody data-draw="mu-aday"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="se-sec" id="ih" hidden>
+    <div class="se-card" id="ih-adaylar">
+      <h2>İhtiyar heyeti adaylarının oyu</h2>
+      <p class="se-note">Her seçmen birden fazla aday işaretleyebildiği için oran yerine mahalle/köy içindeki sıra gösterilir. Satıra tıklayınca adayın karnesi açılır.</p>
+      <div class="se-tw"><table class="se-t" data-source="ih_alan" data-row-key="kod"><thead><tr><th data-field="muhtarlik">Mahalle / köy</th><th class="se-num" data-field="sira">Sıra</th><th data-field="aday">Aday</th><th class="se-num" data-field="oy">Oy</th></tr></thead><tbody data-draw="ih-tbl"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="se-sec" id="karne" hidden>
+    <div class="se-card" id="kr-secim">
+      <h2>Aday karnesi</h2>
+      <p class="se-note">Bir adayın nerede güçlü, nerede zayıf olduğunu gösterir. Üstteki alan filtresi burada da geçerlidir.</p>
+      <div class="se-inl">
+        <label>Seçim<select class="dash-select" data-se-krtur aria-label="Seçim türü"><option value="mv">Milletvekilliği</option><option value="bb">Belediye başkanlığı</option><option value="bmu">Belediye meclisi</option><option value="muhtar">Muhtarlık</option><option value="ih">İhtiyar heyeti</option></select></label>
+        <label>Aday<select class="dash-select" data-draw="kr-aday" aria-label="Aday" data-source="karne_secenek"></select></label>
+        <label>Kırılım<select class="dash-select" data-se-krgrup aria-label="Kırılım"><option value="bolge">Mahalle / köy</option><option value="sandik">Sandık</option></select></label>
+      </div>
+      <div class="se-inl"><button type="button" class="se-btn" data-kr-ekle>+ Bu adayı kıyaslamaya ekle</button> <button type="button" class="se-btn ghost" data-kr-rapor>Bu adayın raporu</button></div>
+      <p class="se-hint" data-hint="kr-sec">Bir aday seçin; diğer sekmelerdeki aday tablolarında bir satıra tıklayarak da buraya gelebilirsiniz.</p>
+      <p class="se-note" data-krnot="tercih">Oran: o birimde adayın partisine mühür basan seçmenlerin yüzde kaçının bu adaya tercih işareti koyduğu. Oy = partinin mühürlü pusulası + tercih.</p>
+      <p class="se-note" data-krnot="oy" hidden>Oran: adayın oyunun o birimde bu yarışta kullanılan geçerli oya oranı.</p>
+    </div>
+    <div class="se-kpis" id="kr-ozet">
+      <div class="se-card se-kpi"><div class="se-kl">Oy</div><div class="se-kv" data-draw="kr" data-source="karne_ozet" data-field="oy" data-row="0">—</div></div>
+      <div class="se-card se-kpi"><div class="se-kl">Tercih</div><div class="se-kv" data-draw="kr" data-source="karne_ozet" data-field="tercih" data-row="0">—</div></div>
+      <div class="se-card se-kpi"><div class="se-kl">Oran</div><div class="se-kv" data-draw="kr" data-source="karne_ozet" data-field="oran" data-row="0">—</div></div>
+      <div class="se-card se-kpi"><div class="se-kl">En güçlü</div><div class="se-kv" style="font-size:var(--cds-font-size-body)" data-draw="kr" data-source="karne_ozet" data-field="en_iyi" data-row="0">—</div></div>
+      <div class="se-card se-kpi"><div class="se-kl">En zayıf</div><div class="se-kv" style="font-size:var(--cds-font-size-body)" data-draw="kr" data-source="karne_ozet" data-field="en_zayif" data-row="0">—</div></div>
+    </div>
+    <div class="se-card" id="kr-tablo">
+      <h3>Birim bazında (orana göre sıralı)</h3>
+      <div class="se-tw"><table class="se-t" data-source="karne" data-row-key="birim"><thead><tr><th data-field="birim">Birim</th><th class="se-num" data-field="sandik">Sandık</th><th class="se-num" data-field="oy">Oy</th><th class="se-num" data-field="tercih">Tercih</th><th class="se-num" data-field="taban">Taban</th><th class="se-num" data-field="oran">Oran</th></tr></thead><tbody data-draw="kr-tbl"></tbody></table></div>
+      <p class="se-note">Taban: milletvekili ve meclis üyesinde partinin mühürlü pusulası; diğerlerinde o yarıştaki geçerli oy.</p>
+    </div>
+  </section>
+
+  <section class="se-sec" id="hedef" hidden>
+    <div class="se-card" id="h-ayar">
+      <h2>Hedef mahalleler</h2>
+      <p class="se-note">Bir parti seçin; seçili alandaki her mahalle/köy için o partinin durumu listelenir. Fark: en yakın rakibe göre puan farkı (artı = önde, eksi = geride). Etiketler: fark 0 ile −5 puan arasındaysa “kıl payı geride”; katılım alan ortalamasının en az 5 puan altındaysa “düşük katılım”; geçersiz oy oranı alan ortalamasının en az 2 puan üstündeyse “yüksek geçersiz oy”. Satıra tıklayınca o mahalleye odaklanırsınız.</p>
+      <div class="se-inl">
+        <label>Parti<select class="dash-select" data-se-hparti aria-label="Parti"><option value="">Parti seçin</option><option value="CTP">CTP</option><option value="UBP">UBP</option><option value="TDP">TDP</option><option value="YDP">YDP</option><option value="DP">DP</option><option value="HP">HP</option><option value="TAM PARTİ">TAM PARTİ</option><option value="BY">BY</option></select></label>
+        <label>Sırala<select class="dash-select" data-se-hsira aria-label="Sıralama"><option value="bb_fark">Başkanlıkta fark (kıl payı kayıplar önce)</option><option value="mv_fark">Milletvekilliğinde fark (kıl payı kayıplar önce)</option><option value="oy_kullanmayan">Oy kullanmayan seçmen (çok olan önce)</option><option value="katilim">Katılım (düşük önce)</option><option value="gecersiz_oran">Geçersiz oy (yüksek önce)</option></select></label>
+      </div>
+      <p class="se-hint" data-hint="h-parti">Listeyi görmek için bir parti seçin.</p>
+    </div>
+    <div class="se-card" id="h-liste">
+      <div class="se-tw"><table class="se-t" data-source="hedef" data-row-key="bolge"><thead><tr>
+        <th data-field="bolge">Belediye / mahalle-köy</th><th class="se-num" data-field="kayitli">Kayıtlı</th><th class="se-num" data-field="katilim">Katılım</th><th class="se-num" data-field="oy_kullanmayan">Oy kullanmayan</th><th class="se-num" data-field="gecersiz_oran">Geçersiz</th>
+        <th class="se-num" data-field="mv_oran">MV oranı</th><th class="se-num" data-field="mv_fark">MV fark</th><th class="se-num" data-field="bb_oran">Başkanlık oranı</th><th class="se-num" data-field="bb_fark">Başkanlık fark</th><th data-field="etiket">Not</th>
+      </tr></thead><tbody data-draw="h-tbl"></tbody></table></div>
+      <p class="se-note">Oy kullanmayan = kayıtlı − milletvekilliğinde oy kullanan. Kaynakta oy kullananın kayıtlıyı geçtiği iki sandıkta bu sayı eksi çıkabilir (Notlar sekmesi).</p>
+    </div>
+  </section>
+
+  <section class="se-sec" id="rapor" hidden>
+    <div class="se-card" id="r-baslik">
+      <h2>Alan raporu: <span data-draw="tk-alan" data-source="alan" data-field="alan" data-row="0">—</span></h2>
+      <p class="se-note">Seçili alanın 6 Aralık 2026 seçim sonuçları tek sayfada. Bu sekme açıkken panel PDF olarak dışa aktarılırsa yalnızca bu rapor basılır.</p>
+      <p class="se-hint" data-hint="r-mah">Şu an seçili alanın tamamı gösteriliyor; tek bir mahalle/köy raporu için yukarıdan mahalle seçin ya da arayın.</p>
+    </div>
+    <div class="se-kpis" id="r-ozet">
+      <div class="se-card se-kpi"><div class="se-kl">Sandık</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="sandik" data-row="0">—</div></div>
+      <div class="se-card se-kpi"><div class="se-kl">Kayıtlı seçmen</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="kayitli" data-row="0">—</div></div>
+      <div class="se-card se-kpi"><div class="se-kl">Oy kullanan (MV)</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="oy_kullanan" data-row="0">—</div></div>
+      <div class="se-card se-kpi"><div class="se-kl">Katılım</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="katilim" data-row="0">—</div></div>
+      <div class="se-card se-kpi"><div class="se-kl">Geçersiz pusula (MV)</div><div class="se-kv dash-skeleton" data-draw="k" data-source="alan" data-field="gecersiz_oran" data-row="0">—</div></div>
+    </div>
+    <div class="se-grid2">
+      <div class="se-card" id="r-mv"><h3>Milletvekilliği: partiler</h3><div class="se-chart" data-draw="mv-bar" data-source="mv_parti_alan">—</div></div>
+      <div class="se-card" id="r-bmu"><h3>Belediye meclisi: partiler</h3><div class="se-chart" data-draw="bmu-bar" data-source="bmu_parti_alan">—</div></div>
+    </div>
+    <div class="se-card" id="r-bb">
+      <h3>Belediye başkanlığı</h3>
+      <p class="se-hint" data-hint="bb-bel">Başkan adaylarını görmek için bir belediye ya da mahalle seçin.</p>
+      <div class="se-chart" data-draw="bb-bar" data-source="bb_alan"></div>
+    </div>
+    <div class="se-grid2">
+      <div class="se-card" id="r-mvaday"><h3>En çok tercih alan milletvekili adayları (ilk 10)</h3>
+        <div class="se-tw"><table class="se-t" data-source="mv_aday_alan" data-row-key="kod"><thead><tr><th data-field="aday">Aday</th><th data-field="parti">Parti</th><th data-field="liste">Liste</th><th class="se-num" data-field="tercih">Tercih</th><th class="se-num" data-field="tercih_orani">Tercih oranı</th></tr></thead><tbody data-draw="r-mvaday"></tbody></table></div></div>
+      <div class="se-card" id="r-bmuaday"><h3>En çok tercih alan meclis üyesi adayları (ilk 10)</h3>
+        <div class="se-tw"><table class="se-t" data-source="bmu_aday_alan" data-row-key="kod"><thead><tr><th data-field="belediye">Belediye</th><th data-field="aday">Aday</th><th data-field="parti">Parti</th><th class="se-num" data-field="tercih">Tercih</th><th class="se-num" data-field="tercih_orani">Tercih oranı</th></tr></thead><tbody data-draw="r-bmuaday"></tbody></table></div></div>
+    </div>
+    <div class="se-card" id="r-muhtar"><h3>Muhtarlık</h3>
+      <div class="se-tw"><table class="se-t" data-source="muhtar_aday" data-row-key="kod"><thead><tr><th data-field="muhtarlik">Muhtarlık</th><th class="se-num" data-field="sira">Sıra</th><th data-field="aday">Aday</th><th class="se-num" data-field="oy">Oy</th><th class="se-num" data-field="oran">Oran</th></tr></thead><tbody data-draw="mu-aday"></tbody></table></div></div>
+    <div class="se-card" id="r-ih"><h3>İhtiyar heyeti</h3>
+      <div class="se-tw"><table class="se-t" data-source="ih_alan" data-row-key="kod"><thead><tr><th data-field="muhtarlik">Mahalle / köy</th><th class="se-num" data-field="sira">Sıra</th><th data-field="aday">Aday</th><th class="se-num" data-field="oy">Oy</th></tr></thead><tbody data-draw="ih-tbl"></tbody></table></div></div>
+    <div class="se-card" id="r-kazanan"><h3>Kazanan belediye başkanı ve muhtarlar</h3>
+      <div class="se-tw"><table class="se-t" data-source="secilen_alan" data-row-key="kod"><thead><tr><th data-field="tur">Görev</th><th data-field="birim">Birim</th><th data-field="parti">Parti</th><th data-field="aday">Kazanan</th><th class="se-num" data-field="oy">Oy</th></tr></thead><tbody data-draw="r-sec"></tbody></table></div></div>
+  </section>
+
+  <section class="se-sec" id="notlar" hidden>
+    <div class="se-card" id="not-kaynak">
+      <h2>Veri ve hesaplama notları</h2>
+      <ul>
+        <li>Kaynak: Yüksek Mahkeme Bilgi İşlem Merkezi'nin 6 Aralık 2026 seçim sonuç PDF'leri (sandık bazında dosyalar). Sandık toplamları ilçe ve belediye özet dosyalarıyla karşılaştırıldı; tüm aday ve sandık sayıları birebir tutuyor.</li>
+        <li>Üstteki alan seçiminde birden fazla ilçe, belediye, mahalle/köy ya da sandık seçilebilir. Alan kıyası sekmesi her birini ayrı sütunda ve toplamını gösterir; diğer sekmeler seçilen alanların toplamını gösterir.</li>
+        <li>2022 karşılaştırması: 2022 milletvekilliği seçiminin sandık bazındaki verisi (Pivot_2022) kullanıldı. 2022 parti oranları eşdeğer mühür yöntemiyle (mühür + karma ÷ 50) hesaplandı ve Yüksek Seçim Kurulu’nun açıkladığı oranlarla birebir tuttu. Sandık numaraları iki seçimde farklı olduğu için karşılaştırma mahalle/köy düzeyindedir. 238 mahallenin 235’i eşleştirildi: 221’i ad aynı, 10’u kısaltma farkı, 2022’deki Yukarı Girne 2026’daki üç mahallenin toplamıyla, Pile / Kuruova / Taşlıca 2026’daki adsız sandıklarla (sandık no ve seçmen sayısına göre) eşleştirildi. Malatya, İplikpazarı ve Cevizli onaylanmadığı için dışarıda bırakıldı. 2026 belgelerinde karma oy yer almaz.</li>
+        <li>Mahalle/köy bilgisi yerel seçim dosyalarındaki “Seçim Çevresi” alanından alındı ve aynı numaralı milletvekilliği sandığına eşlendi.</li>
+        <li>Parti oyu ve oranı Yüksek Mahkeme hesabıyla: partiye mühür basılan her pusula, listedeki aday sayısı kadar oy sayılır; bağımsız adaylar kendi oylarıyla girer. “Pusula” sütunu mühür basılan pusula sayısıdır.</li>
+        <li>Belediye ve muhtarlık sonuçlarında “kazanan” sandık toplamlarından hesaplandı ve resmi kazananlar listesiyle karşılaştırıldı; tümü aynı.</li>
+        <li>Katılım, milletvekilliği seçiminde oy kullanan ÷ kayıtlı seçmen olarak gösterilir. Belediye tablosundaki katılım yerel seçim oy kullanan sayısıdır.</li>
+      </ul>
+    </div>
+    <div class="se-card" id="not-uyari">
+      <h2>Kaynakta dikkat çeken sandıklar</h2>
+      <p class="se-note">Milletvekilliği seçiminde oy kullanan sayısı kayıtlı seçmenden fazla görünen sandıklar. Veriye dokunulmadı, kaynaktaki haliyle gösteriliyor.</p>
+      <div class="se-tw"><table class="se-t" data-source="uyarilar" data-row-key="sid"><thead><tr><th data-field="sid">Sandık</th><th data-field="bolge">Belediye / mahalle-köy</th><th class="se-num" data-field="kayitli">Kayıtlı</th><th class="se-num" data-field="mv_oy_kullanan">Oy kullanan</th><th class="se-num" data-field="katilim">Katılım</th></tr></thead><tbody data-draw="uy-tbl"></tbody></table></div>
+    </div>
+    <div class="se-card" id="not-bb">
+      <h2>Belediye başkanlığı sonucu olmayan belediyeler</h2>
+      <p class="se-note">Kaynak dosyada bu belediyeler için başkanlık oyu yok (katılım %0 görünüyor).</p>
+      <div class="se-tw"><table class="se-t" data-source="bb_eksik" data-row-key="belediye"><thead><tr><th data-field="belediye">Belediye</th><th class="se-num" data-field="sandik">Sandık</th></tr></thead><tbody data-draw="bbe-tbl"></tbody></table></div>
+    </div>
+  </section>
+</div>
+<div id="rapor-modal" class="rm" hidden>
+  <div class="rm-box" role="dialog" aria-label="Rapor oluştur">
+    <div class="rm-h"><h2>Rapor oluştur</h2><button type="button" class="rm-x" data-rapor-kapat aria-label="Kapat">×</button></div>
+    <p class="se-note">Rapor açıldıktan sonra “PDF olarak kaydet” ile yazdırma penceresinden PDF seçebilirsiniz. Alan raporu üstte seçili alanlara, aday raporu Aday kıyaslama sekmesindeki adaylara göre hazırlanır.</p>
+    <div class="rm-opts" data-draw="rapor-secenek"></div>
+  </div>
+</div>
+<div id="rapor-view" hidden>
+  <div class="rp-bar-top"><button type="button" class="se-btn ghost" data-rp-geri>← Panele dön</button><span>Önizleme · A4</span><button type="button" class="se-btn" data-rp-yazdir>PDF olarak kaydet / Yazdır</button></div>
+  <div data-rp-body></div>
+</div>
+<script src="calc.js"></script>
+<script src="draw.js"></script>
+<script src="calc2.js"></script>
+<script src="draw2.js"></script>
+<script src="calc3.js"></script>
+<script src="draw3.js"></script>
+<script src="calc4.js"></script>
+<script src="calc5.js"></script>
+<script src="draw5.js"></script>
+<script src="calc6.js"></script>
+<script src="draw6.js"></script>
+<script src="report.js"></script>
+<script src="report2.js"></script>
+<script src="report3.js"></script>
